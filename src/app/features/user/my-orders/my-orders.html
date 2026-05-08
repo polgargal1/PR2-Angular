@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Mis Pedidos</h2>
+  
+  <div *ngIf="error" class="glass-card" style="color: var(--danger); margin-top: 1rem; padding: 1rem;">
+    {{error}}
+  </div>
+
+  <div *ngIf="orders === null && !error" class="empty-state glass-card">
+    <h3>Cargando pedidos...</h3>
+  </div>
+
+  <div *ngIf="orders !== null && orders.length === 0" class="empty-state glass-card">
+    <h3>Aún no has realizado ningún pedido.</h3>
+    <p>¡Explora el catálogo y encuentra tus zapatillas favoritas!</p>
+  </div>
+
+  <div class="grid" *ngIf="orders && orders.length > 0" style="margin-top: 2rem;">
+    <div *ngFor="let o of orders" class="glass-card order-card">
+      <div class="order-header">
+        <div>
+          <p class="order-date">Pedido el {{o.created_at | date:'mediumDate'}}</p>
+          <p class="order-id">Ref: {{o.id.substring(0,8)}}...</p>
+        </div>
+        <div class="order-status {{o.status}}">{{o.status}}</div>
+      </div>
+      <div class="order-body">
+        <p><strong>Total:</strong> {{o.total_amount | currency:'EUR'}}</p>
+        <p><strong>Dirección:</strong> {{o.shipping_address}}</p>
+        <div *ngIf="o.order_items" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
+          <p style="font-size: 0.8rem; color: var(--text-muted)">Contiene {{o.order_items.length}} producto(s)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="auth-container">
+  <div class="glass-card auth-box">
+    <h2>Crear Cuenta</h2>
+    <form (submit)="onSubmit()">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="name" name="name" required>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" name="email" required>
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" name="password" required>
+      <label>Confirmar Contraseña</label>
+      <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required>
+      <button type="submit" class="btn-primary w-full">Registrarse</button>
+    </form>
+    <p class="auth-links">¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a></p>
+  </div>
+</div>

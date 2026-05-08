@@ -1,0 +1,42 @@
+<div class="container cart-container">
+  <div *ngIf="cartService.cart$ | async as items">
+    <div class="empty-cart" *ngIf="items.length === 0">
+      <h2>Tu carrito está vacío</h2>
+      <button class="btn-primary" (click)="router.navigate(['/catalog'])">Ir de compras</button>
+    </div>
+
+    <div class="cart-grid" *ngIf="items.length > 0">
+      <div class="items-list">
+        <h2>Carrito ({{items.length}})</h2>
+        <div *ngFor="let item of items; let i = index" class="glass-card cart-item">
+          <img [src]="item.product.image_url || 'https://via.placeholder.com/100'" class="item-img">
+          <div class="item-details">
+            <h3>{{item.product.name}}</h3>
+            <p>Talla: {{item.size}} | Cantidad: {{item.quantity}}</p>
+          </div>
+          <div class="item-price">
+            <p>{{item.product.price * item.quantity | currency:'EUR'}}</p>
+            <button class="btn-danger" (click)="removeItem(i)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-box glass-card">
+        <h3>Resumen</h3>
+        <div class="summary-line"><span>Total</span> <strong>{{total | currency:'EUR'}}</strong></div>
+        
+        <div *ngIf="step === 1">
+          <button class="btn-primary w-full" (click)="checkout()">Finalizar Pedido</button>
+        </div>
+        
+        <div *ngIf="step === 2" class="checkout-form">
+          <label>Dirección de Envío</label>
+          <input type="text" [(ngModel)]="address" placeholder="Calle, Número, Ciudad...">
+          <label>Observaciones</label>
+          <textarea [(ngModel)]="notes" placeholder="Dejar en portería..."></textarea>
+          <button class="btn-primary w-full" (click)="placeOrder()">Pagar Ahora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

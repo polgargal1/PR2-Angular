@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="catalog-header">
+    <h2>Catálogo de Zapatillas</h2>
+    <div class="filters">
+      <input type="text" placeholder="Buscar por nombre..." [(ngModel)]="searchTerm" (ngModelChange)="filterProducts()">
+      <select [(ngModel)]="selectedCategory" (ngModelChange)="filterProducts()">
+        <option value="">Todas las categorías</option>
+        <option *ngFor="let cat of categories" [value]="cat.slug">{{cat.name}}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3">
+    <div *ngFor="let p of filteredProducts" class="glass-card product-card">
+      <img [src]="p.image_url || 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=400'" alt="{{p.name}}" class="product-img">
+      <div class="product-info">
+        <h3>{{p.name}}</h3>
+        <p class="brand">{{p.brand}}</p>
+        <p class="price">{{p.price | currency:'EUR'}}</p>
+        <a [routerLink]="['/product', p.slug]" class="btn-primary w-full">Ver Detalles</a>
+      </div>
+    </div>
+  </div>
+</div>

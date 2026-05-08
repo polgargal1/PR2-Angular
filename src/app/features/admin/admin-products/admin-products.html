@@ -1,0 +1,63 @@
+<div class="container">
+  <div class="header-action">
+    <h2>Gestión de Productos</h2>
+    <button class="btn-primary" (click)="openModal()">+ Nuevo Producto</button>
+  </div>
+
+  <table class="admin-table glass-card">
+    <thead>
+      <tr>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td><img [src]="p.image_url || 'https://via.placeholder.com/50'" width="50" height="50"></td>
+        <td>{{p.name}}</td>
+        <td>{{p.price | currency:'EUR'}}</td>
+        <td>{{p.stock}}</td>
+        <td>{{p.is_active ? 'Sí' : 'No'}}</td>
+        <td>
+          <button class="btn-primary btn-sm" (click)="openModal(p)">Editar</button>
+          <button class="btn-danger btn-sm" (click)="deleteProduct(p.id)" style="margin-left: 10px;">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-content glass-card">
+    <h3>{{isEditing ? 'Editar Producto' : 'Añadir Producto'}}</h3>
+    <form (submit)="saveProduct()">
+      <div class="grid grid-cols-2">
+        <div><label>Nombre</label><input type="text" [(ngModel)]="formData.name" name="name" required></div>
+        <div><label>Marca</label><input type="text" [(ngModel)]="formData.brand" name="brand"></div>
+        <div><label>Precio</label><input type="number" [(ngModel)]="formData.price" name="price" required></div>
+        <div><label>Stock</label><input type="number" [(ngModel)]="formData.stock" name="stock" required></div>
+        <div><label>Tallas (separadas por coma)</label><input type="text" [(ngModel)]="formData.sizes" name="sizes"></div>
+        <div>
+          <label>Categoría</label>
+          <select [(ngModel)]="formData.category_id" name="category_id" required>
+            <option *ngFor="let c of categories" [value]="c.id">{{c.name}}</option>
+          </select>
+        </div>
+      </div>
+      <label>URL Imagen</label>
+      <input type="text" [(ngModel)]="formData.image_url" name="image_url">
+      <label>Descripción</label>
+      <textarea [(ngModel)]="formData.description" name="description" rows="3"></textarea>
+      
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" (click)="closeModal()">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

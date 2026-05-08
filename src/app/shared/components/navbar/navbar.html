@@ -1,0 +1,35 @@
+<nav class="navbar">
+  <div class="container nav-container">
+    <a routerLink="/" class="logo">PolGar<span>Gal</span></a>
+    
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+      <a routerLink="/catalog" routerLinkActive="active">Catálogo</a>
+      
+      <ng-container *ngIf="auth.user$ | async as user; else guest">
+        
+        <ng-container *ngIf="user.role === 'admin'; else regularUser">
+          <a routerLink="/admin/products" routerLinkActive="active">Admin Productos</a>
+          <a routerLink="/admin/orders" routerLinkActive="active">Admin Pedidos</a>
+        </ng-container>
+
+        <ng-template #regularUser>
+          <a routerLink="/my-orders" routerLinkActive="active">Mis Pedidos</a>
+          <a routerLink="/cart" class="cart-link" routerLinkActive="active">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" *ngIf="(cart.cart$ | async)?.length as count">{{count}}</span>
+          </a>
+        </ng-template>
+
+        <div class="user-menu">
+          <span>Hola, {{user.full_name || 'Usuario'}}</span>
+          <button class="btn-danger btn-sm" (click)="logout()">Salir</button>
+        </div>
+      </ng-container>
+
+      <ng-template #guest>
+        <a routerLink="/login" class="btn-primary">Iniciar Sesión</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

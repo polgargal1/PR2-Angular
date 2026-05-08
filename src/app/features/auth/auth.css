@@ -1,0 +1,6 @@
+.auth-container { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-box { width: 100%; max-width: 400px; }
+.auth-box h2 { text-align: center; margin-bottom: 2rem; }
+.w-full { width: 100%; margin-top: 1rem; }
+.auth-links { text-align: center; margin-top: 1.5rem; color: var(--text-muted); }
+.auth-links a { color: var(--accent-primary); font-weight: bold; }

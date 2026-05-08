@@ -1,0 +1,34 @@
+<div class="container">
+  <h2>Gestión de Pedidos</h2>
+
+  <table class="admin-table glass-card" style="margin-top: 2rem;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th>Acciones Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td style="font-size: 0.8rem; color: var(--text-muted)">{{o.id}}</td>
+        <td>{{o.created_at | date}}</td>
+        <td>{{o.total_amount | currency:'EUR'}}</td>
+        <td>
+          <span class="status-badge" [class]="o.status">{{o.status}}</span>
+        </td>
+        <td>
+          <select (change)="updateStatus(o.id, $any($event.target).value)" [value]="o.status" style="width: auto; margin-bottom: 0;">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

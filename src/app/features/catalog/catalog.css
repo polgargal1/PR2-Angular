@@ -1,0 +1,2 @@
+.catalog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+.filters { display: flex; gap: 1rem; flex: 1; max-width: 600px; }

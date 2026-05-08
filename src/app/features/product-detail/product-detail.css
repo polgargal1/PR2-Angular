@@ -1,0 +1,11 @@
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+@media(max-width: 768px) { .detail-grid { grid-template-columns: 1fr; } }
+.main-img { width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.brand { color: var(--accent-neon); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+h1 { font-size: 3rem; margin: 0.5rem 0; line-height: 1.1; }
+.price { font-size: 2rem; font-weight: bold; margin-bottom: 1.5rem; }
+.desc { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+.selectors { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.form-group { flex: 1; }
+.w-full { width: 100%; }
+.add-btn { font-size: 1.2rem; padding: 1rem; }
